@@ -34,6 +34,7 @@ def main():
     dosya = sys.argv[1] if len(sys.argv) > 1 else "ornek_telemetri.csv"
 
     gerilimler = []
+    hizlar = []
     konumlar = []      # (zaman, enlem, boylam)
     satir_sayisi = 0
     fix_yok = 0
@@ -47,6 +48,7 @@ def main():
             satir_sayisi += 1
 
             gerilimler.append(float(alanlar[ALAN_BATARYA]))
+            hizlar.append(float(alanlar[ALAN_HIZ]))
 
             enlem = float(alanlar[ALAN_ENLEM])
             boylam = float(alanlar[ALAN_BOYLAM])
@@ -65,8 +67,7 @@ def main():
     t2, e2, b2 = konumlar[-1]
     d = haversine(e1, b1, e2, b2)
     print(f"Ilk ve son fix arasi: {d:.1f} m ({t1:.0f} s -> {t2:.0f} s)")
-
-    # GOREV: buraya bir istatistik daha ekleyin (ornegin en yuksek hiz).
+    print(f"En yuksek hiz      : {max(hizlar):.2f} m/s")
 
 
 if __name__ == "__main__":
